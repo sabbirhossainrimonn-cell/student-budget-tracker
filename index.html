@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Budget Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>Student Budget Tracker</h1>
+        <p class="subtitle">Simple monthly income &amp; expense manager for university life</p>
+      </div>
+      <div class="budget-control">
+        <label for="monthly-limit">Monthly Limit (€)</label>
+        <div class="limit-input-group">
+          <input type="number" id="monthly-limit" min="0" step="10" placeholder="500" />
+          <button id="save-limit-btn" class="btn btn-secondary">Set</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="summary-grid">
+      <div class="card">
+        <span class="card-label">Current Balance</span>
+        <span id="balance-amount" class="card-value">€0.00</span>
+      </div>
+      <div class="card">
+        <span class="card-label">Total Income</span>
+        <span id="income-amount" class="card-value income-text">€0.00</span>
+      </div>
+      <div class="card">
+        <span class="card-label">Total Expenses</span>
+        <span id="expense-amount" class="card-value expense-text">€0.00</span>
+      </div>
+      <div class="card">
+        <span class="card-label">Budget Used</span>
+        <span id="budget-status" class="card-value">0%</span>
+        <div class="progress-bar">
+          <div id="budget-progress" class="progress-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <main class="main-grid">
+      <section class="panel">
+        <h2>Add Transaction</h2>
+        <form id="transaction-form" class="form">
+          <div class="form-group">
+            <label for="title">Description</label>
+            <input type="text" id="title" placeholder="e.g., Dorm rent, Groceries, Part-time shift" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="amount">Amount (€)</label>
+              <input type="number" id="amount" min="0.01" step="0.01" placeholder="12.50" required />
+            </div>
+            <div class="form-group">
+              <label for="type">Type</label>
+              <select id="type">
+                <option value="expense">Expense</option>
+                <option value="income">Income</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="category">Category</label>
+              <select id="category">
+                <option value="Food">Food &amp; Groceries</option>
+                <option value="Rent">Dorm / Rent</option>
+                <option value="Transport">Transport</option>
+                <option value="Study">Study &amp; Books</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Income">Allowance / Job</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="date">Date</label>
+              <input type="date" id="date" required />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Add Transaction</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Transactions</h2>
+          <div class="filters">
+            <select id="filter-category">
+              <option value="all">All Categories</option>
+              <option value="Food">Food &amp; Groceries</option>
+              <option value="Rent">Dorm / Rent</option>
+              <option value="Transport">Transport</option>
+              <option value="Study">Study &amp; Books</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Income">Allowance / Job</option>
+              <option value="Other">Other</option>
+            </select>
+            <button id="clear-all-btn" class="btn btn-danger-outline">Clear All</button>
+          </div>
+        </div>
+
+        <ul id="transaction-list" class="transaction-list"></ul>
+        <p id="empty-state" class="empty-state">No transactions yet. Add your first income or expense.</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
